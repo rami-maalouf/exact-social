@@ -272,6 +272,7 @@ component App
 
   // the composer: start empty, from a post on the server, from a device draft, or from a template.
   action startBlank
+    observe("composer.blank_opened")
     let at = (floor((time.epochAtZero + performanceNow()) / 3600000) + 1) * 3600000
     cText = ""
     cChannels = cChannels.filter(c => false).concat(only == "" ? cChannels.filter(c => false) : [only])
@@ -1013,14 +1014,6 @@ component App
                                 border-top-width=(c.fields.filter(f => f.required or f.key == "post_type").length == 0 and not cOpen.includes(c.id) ? 0 : 1) border-top-style="solid" border-top-color="line.soft"
                                 text (cOpen.includes(c.id) ? "Fewer Options" : "More Options") font="-exact-subheadline" color="AccentColor" flex=1
                                 image (cOpen.includes(c.id) ? "symbol:minus" : "symbol:add") font="-exact-footnote" color="AccentColor" aria-hidden=true
-                  dialog id="discard" role="alertdialog" aria-label="Keep this post?"
-                    text "Save it as a draft, or discard what you wrote."
-                    button press=saveDraft commandfor="discard" command="close" testId="discard-save"
-                      text "Save as Draft"
-                    button press=discard destructive=true commandfor="discard" command="close" testId="discard-confirm"
-                      text "Discard"
-                    button commandfor="discard" command="close" testId="discard-keep"
-                      text "Keep Editing"
 
               if e.name == "finalize"
                 column navigationKey=`${e.id}` navigationPresentation="modal" navigationDetent="fit-content" navigationScroll="finalize-scroll" position="absolute" inset=0
@@ -1308,12 +1301,6 @@ component App
                       section
                         button commandfor="unlink" command="show-modal" destructive=true testId="disconnect"
                           text "Disconnect"
-                  dialog id="unlink" role="alertdialog" aria-label="Disconnect from Postiz?"
-                    text "The key is removed from this device. Your posts stay on Postiz."
-                    button press=unlink destructive=true commandfor="unlink" command="close" testId="unlink-confirm"
-                      text "Disconnect"
-                    button commandfor="unlink" command="close"
-                      text "Cancel"
 
               if e.name == "connect"
                 column navigationKey=`${e.id}` navigationPresentation="modal" navigationScroll="connect-form" position="absolute" inset=0
@@ -1349,6 +1336,20 @@ component App
         button role="tab" aria-controls="panel-accounts" aria-selected=(nav.tab == "accounts") press=pick("accounts") testId="tab-accounts" flex=1
           image "symbol:person"
           text "Accounts"
+      dialog id="discard" role="alertdialog" aria-label="Keep this post?"
+        text "Save it as a draft, or discard what you wrote."
+        button press=saveDraft commandfor="discard" command="close" testId="discard-save"
+          text "Save as Draft"
+        button press=discard destructive=true commandfor="discard" command="close" testId="discard-confirm"
+          text "Discard"
+        button commandfor="discard" command="close" testId="discard-keep"
+          text "Keep Editing"
+      dialog id="unlink" role="alertdialog" aria-label="Disconnect from Postiz?"
+        text "The key is removed from this device. Your posts stay on Postiz."
+        button press=unlink destructive=true commandfor="unlink" command="close" testId="unlink-confirm"
+          text "Disconnect"
+        button commandfor="unlink" command="close"
+          text "Cancel"
       dialog id="remove" role="alertdialog" aria-label="Delete this post?"
         text "It is removed from Postiz for every account it was written for."
         button press=remove destructive=true commandfor="remove" command="close" testId="remove-confirm"

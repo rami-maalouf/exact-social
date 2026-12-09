@@ -1,4 +1,9 @@
 {
+  "version": "0.1.0",
+  "launch": ["observe"],
+  "moduleConfig": {
+    "observe": { "projectId": "c2a9a234-1128-4e74-86db-d2247226713c" }
+  },
   "$schema": "../expo-exact/scripts/app.schema.json",
   "name": "Exact Social",
   "short_name": "Exact Social",

@@ -96,7 +96,7 @@ The fixture-only control route `POST /__postiz/fault` accepts `{"kind":"timeout"
 
 - `app.contract`: the root. It holds every resource and the post being composed, and draws each screen as a route: Publish, the post sheet, the composer and its sheets (finalize, review, drafts, templates), Templates, Accounts and the connection form.
 - `parts.contract`: drawn parts (an avatar with its network mark, a post card, a media tile). `shapes.contract`: the shapes the view and the data module agree on.
-- `app.tamber`: the design. Colours for light and dark, and the network icons under `assets/icons` (from [Simple Icons](https://simpleicons.org), CC0).
+- `app.forma`: the design. Colours for light and dark, and the network icons under `assets/icons` (from [Simple Icons](https://simpleicons.org), CC0).
 - `app.ts`: the data module's entry and its grants. `data/postiz*.ts` is the Postiz client; `data/local.ts` keeps device drafts, templates and picked media, and reads a day and a time as an instant in the device's time zone.
 - `server.ts`, `server/`: the local Postiz fixture for development and tests, and the web proxy.
 - `app.test.contract`, `postiz.test.contract`, `postiz.test.ts`: the tests.
